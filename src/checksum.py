@@ -6,10 +6,14 @@ def modulo_11_checksum(isbn_number: str):
 
     digits = [char for char in isbn_number if (char.isdigit() or char == 'X')]
 
-    if digits[-1] = 'X'
+    if digits[-1] = 'X':
        digits[-1] = '10'
 
     digits = [int(num) for num in digits]
+
+    # Проверка длины
+    if len(digits) != 10:
+        raise ValueError("ISBN должен содержать 10 символов")
 
     check_digit = digits[-1]
 
