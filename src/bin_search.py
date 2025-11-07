@@ -1,4 +1,7 @@
 def bin_search(xs: list[int], x: int):
+    if len(xs) == 0:
+        return -1
+
     left, right = 0, len(xs) - 1
 
     while left < right:
