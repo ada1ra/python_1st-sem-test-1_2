@@ -4,10 +4,13 @@ def modulo_11_checksum(isbn_number: str):
     if not isinstance(isbn_number, str):
        raise TypeError("ISBN должен быть строкой")
 
-    digits = [char for char in isbn_number if (char.isdigit() or char == 'X')]
+    digits = [char for char in isbn_number if (char.isdigit() or (char == 'X')]
 
-    if digits[-1] == 'X':
-       digits[-1] = '10'
+    if 'X' in list:
+        if digits[-1] == 'X':
+            digits[-1] = '10'
+        else:
+            raise ValueError("X может быть только последней цифрой")
 
     digits = [int(num) for num in digits]
 
