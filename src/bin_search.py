@@ -1,4 +1,10 @@
 def bin_search(xs: list[int], x: int):
+    # Проверка типов
+    if not isinstance(xs, list):
+        raise TypeError("xs должен быть списком")
+    if not isinstance(x, int):
+        raise TypeError("x должен быть целым числом")
+
     if len(xs) == 0:
         return -1
 
