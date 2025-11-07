@@ -5,6 +5,10 @@ def bin_search(xs: list[int], x: int):
     if not isinstance(x, int):
         raise TypeError("x должен быть целым числом")
 
+    # Проверка отсортированности
+    if xs != sorted(xs):
+        raise ValueError("Список должен быть отсортирован")
+
     if len(xs) == 0:
         return -1
 
