@@ -6,7 +6,7 @@ def modulo_11_checksum(isbn_number: str):
 
     digits = [char for char in isbn_number if (char.isdigit() or char == 'X')]
 
-    if digits[-1] = 'X':
+    if digits[-1] == 'X':
        digits[-1] = '10'
 
     digits = [int(num) for num in digits]
@@ -17,11 +17,13 @@ def modulo_11_checksum(isbn_number: str):
 
     check_digit = digits[-1]
 
+    weight = 10
     total = 0
     for i in range(len(digits) - 1):
-        weight = 10
         digit = digits[i]
-        total += digit * weight
+        total += digit * (weight - i)
 
     checksum = total + check_digit
     return checksum % 11 == 0
+
+
